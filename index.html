@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake TikTok Gifts Demo</title>
+<style>
+body{background:#101010;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#fe2c55}
+.card{background:#222;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#fe2c55;color:white;border:0;padding:14px;border-radius:10px;margin:8px;font-size:16px}
+input{padding:13px;border-radius:8px;width:85%}
+</style>
+</head>
+<body>
+<h1>🎵 LIVE GIFTS DEMO</h1>
+<div class="card">
+<h2>🪙 Fake Coins</h2>
+<h1 id="coins">10000</h1>
+</div>
+<input id="name" placeholder="LIVE username">
+<div class="card">
+<h2>🎁 Choose Gift</h2>
+<button onclick="gift('🌹 Rose',1)">🌹 Rose</button>
+<button onclick="gift('❤️ Heart',5)">❤️ Heart</button>
+<button onclick="gift('🦁 Lion',100)">🦁 Lion</button>
+</div>
+<h2 id="result">Welcome!</h2>
+<script>
+let coins=10000;
+function gift(name,price){
+if(coins>=price){
+coins-=price;
+document.getElementById('coins').innerText=coins;
+let user=document.getElementById('name').value||'Guest';
+document.getElementById('result').innerText=
+'🎉 '+name+' sent to '+user+'!';
+}else{
+alert('Not enough demo coins!');
+}
+}
+</script>
+</body>
+</html>
